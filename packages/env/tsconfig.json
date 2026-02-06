@@ -1,0 +1,3 @@
+{
+  "extends": "@mastra-chat/config/tsconfig.base.json"
+}

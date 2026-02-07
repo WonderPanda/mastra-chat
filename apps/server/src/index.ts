@@ -9,8 +9,18 @@ import { ZodToJsonSchemaConverter } from "@orpc/zod/zod4";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { logger } from "hono/logger";
+import { mastra } from "./mastra";
 
-const app = new Hono();
+import {
+  type HonoBindings,
+  type HonoVariables,
+  MastraServer,
+} from "@mastra/hono";
+
+const app = new Hono<{ Bindings: HonoBindings; Variables: HonoVariables }>();
+const server = new MastraServer({ app, mastra });
+
+await server.init();
 
 app.use(logger());
 app.use(
